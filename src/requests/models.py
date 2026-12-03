@@ -538,6 +538,8 @@ class PreparedRequest(RequestEncodingMixin, RequestHooksMixin):
         if netloc:
             netloc += "@"
         netloc += host
+        if port == 0:
+            raise InvalidURL("Invalid port: 0")
         if port:
             netloc += f":{port}"
 

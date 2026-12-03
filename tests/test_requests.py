@@ -594,6 +594,12 @@ class TestRequests:
         with pytest.raises(exception):
             requests.get(url, timeout=1)
 
+    @pytest.mark.parametrize("scheme", ("http", "https"))
+    def test_prepare_url_rejects_explicit_zero_port(self, scheme):
+        url = f"{scheme}://example.test:0/path"
+        with pytest.raises(InvalidURL, match="Invalid port"):
+            requests.Request("GET", url).prepare()
+
     def test_proxy_error(self):
         # any proxy related error (address resolution, no route to host, etc) should result in a ProxyError
         with pytest.raises(ProxyError):
